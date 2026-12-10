@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МЕМ РАДІО 📻 69.420 FM</title>
+<meta name="description" content="Локальне мем-радіо: Пес Патрон, CLONNEX, Ванька-Встанька і мемні переходи між треками.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14061f; --bg2:#22093a; --card:#2b0f47; --line:#4a2370;
+  --yellow:#ffd60a; --blue:#2ec4ff; --pink:#ff3ea5; --green:#7CFF6B;
+  --text:#fff6e0; --muted:#bfa8d9;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Rubik,system-ui,sans-serif; color:var(--text); min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #5b1a8f55, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #0b5b8a55, transparent 60%),
+    repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 4px),
+    var(--bg);
+  overflow-x:hidden;
+}
+h1,h2,.mono{font-family:Unbounded,Rubik,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo h1{margin:0;font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-1px;line-height:1;
+  background:linear-gradient(90deg,var(--yellow),var(--pink) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(3px 3px 0 #000)}
+.logo .freq{font-family:Unbounded;font-weight:800;font-size:14px;background:var(--yellow);color:#1a0730;padding:4px 8px;border-radius:6px;transform:rotate(-4deg);box-shadow:3px 3px 0 #000}
+.onair{display:flex;align-items:center;gap:8px;font-family:Unbounded;font-weight:800;font-size:13px;padding:8px 14px;border:2px solid #ff2d55;border-radius:999px;color:#ff8fa3;opacity:.45;transition:.3s}
+.onair i{width:10px;height:10px;border-radius:50%;background:#ff2d55}
+body.live .onair{opacity:1;box-shadow:0 0 24px #ff2d5566}
+body.live .onair i{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.15}}
+
+/* ticker */
+.ticker{overflow:hidden;white-space:nowrap;border-block:2px solid var(--line);background:#0e0318;margin:0 -16px 18px;padding:8px 0;font-family:Unbounded;font-size:13px;font-weight:500;color:var(--yellow)}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* layout */
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),#200b37);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:6px 6px 0 #000}
+
+/* radio */
+.radio{position:relative;overflow:hidden}
+.screen-row{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap}
+.tv{flex:0 0 auto;width:300px;max-width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:3px solid #000;box-shadow:inset 0 0 0 2px #ffffff22, 0 0 0 4px #3a1660;position:relative}
+.tv #yt, .tv iframe{width:100%;height:100%;display:block}
+.tv .tvlabel{position:absolute;left:6px;top:6px;font:700 10px Unbounded;background:#000a;color:var(--green);padding:2px 6px;border-radius:4px;pointer-events:none}
+.now{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.now .lbl{font:800 11px Unbounded;letter-spacing:2px;color:var(--pink);text-transform:uppercase}
+.now .title{font:900 clamp(20px,3vw,28px)/1.1 Unbounded;margin:6px 0 4px;word-break:break-word}
+.now .artist{color:var(--muted);font-size:15px}
+.status{margin-top:10px;font:600 13px Rubik;color:var(--yellow);min-height:18px}
+
+.dial{margin:16px 0 6px;height:34px;border-radius:10px;background:#0c0216;border:2px solid #000;position:relative;overflow:hidden}
+.dial .ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff30 0 1px,transparent 1px 12px);mask:linear-gradient(transparent 40%,#000 40%)}
+.dial .nums{position:absolute;inset:0;display:flex;justify-content:space-between;padding:2px 8px;font:500 9px Unbounded;color:#ffffff70}
+.dial .needle{position:absolute;top:0;bottom:0;width:3px;background:var(--pink);box-shadow:0 0 10px var(--pink);left:10%;transition:left 1.2s cubic-bezier(.6,-0.4,.3,1.4)}
+
+.progress{height:10px;background:#0c0216;border:2px solid #000;border-radius:999px;overflow:hidden;cursor:pointer}
+.progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));transition:width .4s linear}
+.times{display:flex;justify-content:space-between;font:500 11px Unbounded;color:var(--muted);margin-top:4px}
+
+.controls{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{font-family:Unbounded;font-weight:800;cursor:pointer;border:2px solid #000;border-radius:14px;color:#1a0730;background:var(--yellow);box-shadow:3px 3px 0 #000;transition:transform .08s, box-shadow .08s, background .2s}
+button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.btn-round{width:58px;height:58px;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.btn-play{width:70px;height:70px;font-size:28px;background:var(--pink);color:#fff}
+.btn-meme{padding:0 18px;height:52px;font-size:15px;background:var(--green)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tog{font:700 12px Unbounded;padding:8px 12px;border-radius:999px;background:#1a0730;color:var(--muted);border:2px solid var(--line);box-shadow:none}
+.tog.on{background:var(--blue);color:#05101a;border-color:#000;box-shadow:2px 2px 0 #000}
+.vol{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:18px}
+input[type=range]{accent-color:var(--pink);width:120px}
+
+/* transition overlay */
+.flash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;background:radial-gradient(circle,#ff3ea533,transparent 70%)}
+.flash.show{animation:flash .9s ease-out}
+.flash div{font:900 clamp(26px,6vw,54px) Unbounded;color:var(--yellow);text-shadow:4px 4px 0 #000;transform:rotate(-6deg)}
+@keyframes flash{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.3)}}
+body.shake .radio{animation:shake .45s}
+@keyframes shake{20%{transform:translate(-6px,2px) rotate(-1deg)}40%{transform:translate(6px,-3px) rotate(1deg)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-1px)}}
+
+/* playlist */
+.pl h2,.board h2{margin:0 0 10px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.pl ol{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;scrollbar-width:thin}
+.pl li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.pl li:hover{background:#ffffff0d}
+.pl li.cur{background:#ffd60a1a;border-color:var(--yellow)}
+.pl li.bad{opacity:.35;text-decoration:line-through}
+.pl .n{font:800 12px Unbounded;color:var(--pink);width:22px}
+.pl .t{font-weight:600;font-size:14px;line-height:1.2}
+.pl .a{font-size:12px;color:var(--muted)}
+.pl li.cur .n::before{content:"▶ ";color:var(--yellow)}
+
+/* soundboard */
+.board{margin-top:18px}
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pad{font:700 12px Unbounded;padding:12px 8px;border-radius:12px;background:#3a1660;color:var(--text);border:2px solid #000;box-shadow:3px 3px 0 #000;text-align:left;line-height:1.25}
+.pad.voice{background:#0d3a52}
+.pad.playing{background:var(--pink);color:#fff}
+.sub{font:500 12px Rubik;color:var(--muted)}
+
+footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-height:1.6}
+
+/* start overlay */
+#start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0b0214e6;backdrop-filter:blur(6px)}
+#start .box{text-align:center;padding:20px}
+#start h2{font-size:clamp(26px,6vw,46px);margin:0 0 6px;color:var(--yellow);text-shadow:4px 4px 0 #000}
+#start p{color:var(--muted);margin:0 0 24px}
+#start button{font-size:20px;padding:18px 30px;background:var(--pink);color:#fff;border-radius:18px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:3px 3px 0 #000,0 0 0 14px #ff3ea522}}
+#start.hide{display:none}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div class="box">
+    <h2>📻 МЕМ РАДІО</h2>
+    <p>100% мемів · 0% сенсу · 69.420 FM</p>
+    <button id="startBtn">▶ УВІМКНУТИ ЕФІР</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <h1>МЕМ РАДІО</h1>
+      <span class="freq">69.420 FM</span>
+    </div>
+    <div class="onair"><i></i> ON AIR</div>
+  </header>
+
+  <div class="ticker"><span id="tickerText"></span></div>
+
+  <div class="grid">
+    <section class="card radio" id="radio">
+      <div class="screen-row">
+        <div class="tv"><div id="yt"></div><span class="tvlabel">LIVE</span></div>
+        <div class="now">
+          <div class="lbl">Зараз в ефірі</div>
+          <div class="title" id="npTitle">Тиша в ефірі…</div>
+          <div class="artist" id="npArtist">натисни ▶</div>
+          <div class="status" id="status"></div>
+        </div>
+      </div>
+
+      <div class="dial"><div class="ticks"></div><div class="nums"><span>66</span><span>67</span><span>68</span><span>69</span><span>70</span><span>71</span><span>72</span></div><div class="needle" id="needle"></div></div>
+
+      <div class="progress" id="progress"><b id="bar"></b></div>
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+
+      <div class="controls">
+        <button class="btn-round" id="prevBtn" title="Назад">⏮</button>
+        <button class="btn-round btn-play" id="playBtn" title="Пауза/Грати">▶</button>
+        <button class="btn-round" id="nextBtn" title="Далі (з переходом)">⏭</button>
+        <button class="btn-meme" id="memeBtn" title="Рандомний мемний звук">ЩЕ МЄМ!</button>
+        <div class="vol">🔊<input type="range" id="vol" min="0" max="100" value="80"></div>
+      </div>
+
+      <div class="toggles">
+        <button class="tog on" id="togShuffle">🔀 Рандом</button>
+        <button class="tog on" id="togDj">🎙 Диктор</button>
+        <button class="tog" id="togShort">✂️ Коротко (90 с)</button>
+        <button class="tog" id="togChaos">🤪 Хаос-вставки</button>
+      </div>
+
+      <div class="flash" id="flash"><div id="flashText">МЕМ!</div></div>
+    </section>
+
+    <aside class="card pl">
+      <h2>🎶 Плейлист <span class="sub" id="plCount"></span></h2>
+      <ol id="playlist"></ol>
+    </aside>
+  </div>
+
+  <section class="card board">
+    <h2>🎛 Мем-пульт <span class="sub">тисни — грає поверх музики</span></h2>
+    <div class="pads" id="pads"></div>
+  </section>
+
+  <footer>
+    Треки грають через вбудований плеєр YouTube — усі права на музику в їхніх авторів.<br>
+    Звуки переходів і голос диктора згенеровані спеціально для цього радіо. Зроблено по приколу 💛💙
+  </footer>
+</div>
+
+<script src="tracks.js"></script>
+<script src="sounds.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const TRACKS = window.TRACKS || [], SFX = window.SFX || [], VOICES = window.VOICES || [];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const state = {
+  i: -1, order: [], pos: -1, player: null, ready: false, started: false,
+  playing: false, transitioning: false, vol: 80,
+  shuffle: true, dj: true, short: false, chaos: false, bad: new Set(),
+  lastChaos: 0, shortLimit: 90
+};
+try { const s = JSON.parse(localStorage.getItem('memradio') || '{}');
+  ['shuffle','dj','short','chaos','vol'].forEach(k => { if (k in s) state[k] = s[k]; }); } catch(e) {}
+function persist(){ try { localStorage.setItem('memradio', JSON.stringify({shuffle:state.shuffle,dj:state.dj,short:state.short,chaos:state.chaos,vol:state.vol})); } catch(e) {} }
+
+/* ---------- ticker ---------- */
+const JOKES = [
+  "📻 Ви слухаєте МЕМ РАДІО — найлокальніше радіо у всесвіті",
+  "🐶 Пес Патрон знову в чарті",
+  "⚠️ Рівень мемності: критичний",
+  "🎙 Діджей сьогодні — кіт",
+  "🔊 Сусіди, вибачте",
+  "🦀 Краби танцюють з 2018 року",
+  "🧸 Ванька-Встанька встає щоразу, як ти натискаєш ⏭",
+  "📡 Частота 69.420 FM — не перемикайтесь",
+  "🎺 Сумний тромбон у відпустці (ні)",
+  "☕ Реклама: тут могла бути ваша реклама, але її немає"
+];
+$('tickerText').textContent = JOKES.join('   ✦   ') + '   ✦   ';
+
+/* ---------- audio (sfx + voice) ---------- */
+const cache = {};
+function aud(path){
+  if (!cache[path]) { cache[path] = new Audio(path); cache[path].preload = 'auto'; }
+  return cache[path];
+}
+function playClip(path, rel = 1){
+  return new Promise(res => {
+    const a = aud(path).cloneNode();
+    a.volume = Math.min(1, (state.vol / 100) * rel);
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    a.onended = fin; a.onerror = fin;
+    a.play().catch(fin);
+    setTimeout(fin, 7000);
+  });
+}
+const sfx = id => playClip(`sfx/${id}.mp3`, 0.9);
+const voice = id => playClip(`voice/${id}.mp3`, 1);
+const anySfx = () => rnd(SFX).id;
+const anyVoice = () => rnd(VOICES).id;
+// preload
+SFX.forEach(s => aud(`sfx/${s.id}.mp3`)); VOICES.forEach(v => aud(`voice/${v.id}.mp3`));
+
+/* ---------- playlist ---------- */
+function buildOrder(startIdx){
+  const idx = TRACKS.map((_, k) => k);
+  if (state.shuffle) for (let k = idx.length - 1; k > 0; k--) { const j = Math.floor(Math.random()*(k+1)); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+  if (startIdx != null) { idx.splice(idx.indexOf(startIdx), 1); idx.unshift(startIdx); }
+  state.order = idx; state.pos = 0;
+}
+function renderPlaylist(){
+  const ol = $('playlist'); ol.innerHTML = '';
+  TRACKS.forEach((t, k) => {
+    const li = document.createElement('li');
+    li.className = (k === state.i ? 'cur ' : '') + (state.bad.has(k) ? 'bad' : '');
+    li.innerHTML = `<span class="n">${String(k+1).padStart(2,'0')}</span><div><div class="t"></div><div class="a"></div></div>`;
+    li.querySelector('.t').textContent = t.title; li.querySelector('.a').textContent = t.artist;
+    li.onclick = () => { if (!state.started) return startRadio(k); go(k, true); };
+    ol.appendChild(li);
+  });
+  $('plCount').textContent = `${TRACKS.length} треків`;
+}
+
+/* ---------- pads ---------- */
+function renderPads(){
+  const box = $('pads');
+  const add = (label, cls, fn) => {
+    const b = document.createElement('button'); b.className = 'pad ' + cls; b.textContent = label;
+    b.onclick = async () => { b.classList.add('playing'); duck(true); await fn(); duck(false); b.classList.remove('playing'); };
+    box.appendChild(b);
+  };
+  SFX.forEach(s => add(s.label, '', () => sfx(s.id)));
+  VOICES.forEach(v => add('🎙 ' + v.label, 'voice', () => voice(v.id)));
+}
+
+/* ---------- YouTube ---------- */
+window.onYouTubeIframeAPIReady = () => {
+  state.player = new YT.Player('yt', {
+    width: 240, height: 135,
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1, iv_load_policy: 3 },
+    events: {
+      onReady: () => { state.ready = true; state.player.setVolume(state.vol); },
+      onStateChange: onYtState,
+      onError: onYtError
+    }
+  });
+};
+const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+
+function onYtState(e){
+  const S = YT.PlayerState;
+  if (e.data === S.PLAYING) { state.playing = true; setPlayIcon(); document.body.classList.add('live'); }
+  if (e.data === S.PAUSED) { state.playing = false; setPlayIcon(); if (!state.transitioning) document.body.classList.remove('live'); }
+  if (e.data === S.ENDED && !state.transitioning) next();
+}
+async function onYtError(e){
+  const k = state.i; if (state.bad.has(k)) return;
+  state.bad.add(k); renderPlaylist();
+  while (state.transitioning) await sleep(100);
+  if (state.i !== k) return;
+  setStatus('⛔ Цей трек не грає тут — скіпаємо');
+  await sfx('bonk');
+  next(true);
+}
+
+let ducked = false;
+function duck(on){
+  if (!state.player || !state.ready) return;
+  if (on && !ducked) { ducked = true; state.player.setVolume(Math.round(state.vol * 0.3)); }
+  if (!on && ducked) { ducked = false; state.player.setVolume(state.vol); }
+}
+async function fade(from, to, ms){
+  if (!state.player) return;
+  const steps = 10;
+  for (let s = 1; s <= steps; s++) { state.player.setVolume(Math.round(from + (to - from) * s / steps)); await sleep(ms / steps); }
+}
+
+/* ---------- transitions ---------- */
+const RECIPES = [
+  async () => { await sfx('scratch'); await voice(anyVoice()); },
+  async () => { await sfx('drumroll'); },
+  async () => { await voice(anyVoice()); await sfx(rnd(['airhorn','boom','fanfare'])); },
+  async () => { await sfx('rewind'); await sfx('airhorn'); },
+  async () => { await sfx('static'); await voice('next1'); },
+  async () => { await sfx('sad_trombone'); await voice(rnd(['nobody','masterpiece','bruh'])); },
+  async () => { await Promise.all([sfx('siren'), voice('critical')]); },
+  async () => { await sfx('glitch'); await voice(rnd(['techbreak','loading','en_oops'])); await sfx('bonk'); },
+  async () => { await sfx('slide_whistle'); await sfx('boing'); await voice(rnd(['dj','mom','en_next'])); },
+  async () => { await sfx('run_away'); await voice('stay'); },
+  async () => { await voice('bruh'); await sfx('boom'); },
+  async () => { await sfx(anySfx()); await voice(anyVoice()); },
+  async () => { await sfx('lasers'); await voice(rnd(['bass','cat','percent','en_dial'])); },
+];
+const SFX_ONLY = [
+  async () => { await sfx('scratch'); await sfx('airhorn'); },
+  async () => { await sfx('drumroll'); },
+  async () => { await sfx('rewind'); await sfx('boom'); },
+  async () => { await sfx(anySfx()); await sfx(anySfx()); },
+];
+const FLASH = ["МЕМ!", "БРУХ", "ОГО!", "ДАЛІ!", "ВАУ", "НАСТУПНИЙ!", "ХТО ЦЕ?", "69.420", "ДРОП!"];
+function flash(text){
+  const f = $('flash'); $('flashText').textContent = text || rnd(FLASH);
+  f.classList.remove('show'); void f.offsetWidth; f.classList.add('show');
+  document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 500);
+}
+function moveNeedle(){ $('needle').style.left = (6 + Math.random() * 86) + '%'; }
+
+async function go(k, withTransition){
+  if (state.transitioning) return;
+  if (!state.ready) { setStatus('⏳ Плеєр ще вантажиться…'); return; }
+  state.transitioning = true;
+  const pi = state.order.indexOf(k); if (pi >= 0) state.pos = pi;
+  if (withTransition && state.i >= 0) {
+    setStatus('🎛 Мемний перехід…');
+    await fade(state.vol, 0, 700);
+    state.player.pauseVideo();
+    flash(); moveNeedle();
+    await rnd(state.dj ? RECIPES : SFX_ONLY)();
+  } else moveNeedle();
+  state.i = k;
+  const t = TRACKS[k];
+  $('npTitle').textContent = t.title; $('npArtist').textContent = t.artist;
+  document.title = `▶ ${t.title} — МЕМ РАДІО`;
+  renderPlaylist(); scrollToCur();
+  state.player.setVolume(state.vol); ducked = false;
+  state.player.loadVideoById({ videoId: t.id, startSeconds: t.start || 0 });
+  setStatus('');
+  state.lastChaos = Date.now();
+  await sleep(800);
+  state.transitioning = false;
+}
+function nextIndex(){
+  for (let tries = 0; tries < TRACKS.length; tries++) {
+    state.pos++;
+    if (state.pos >= state.order.length) buildOrder();
+    const k = state.order[state.pos];
+    if (!state.bad.has(k) && (k !== state.i || TRACKS.length === 1)) return k;
+  }
+  return state.order[0];
+}
+function next(fast){ if (state.started) go(nextIndex(), !fast); }
+function prev(){
+  if (!state.started) return;
+  state.pos = Math.max(0, state.pos - 1);
+  go(state.order[state.pos], true);
+}
+function scrollToCur(){ const li = $('playlist').querySelector('.cur'); if (li) li.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+
+/* ---------- loop: progress, short mode, chaos ---------- */
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+setInterval(() => {
+  const p = state.player; if (!p || !state.ready || !p.getCurrentTime) return;
+  const cur = p.getCurrentTime(), dur = p.getDuration();
+  const lim = state.short ? Math.min(dur || Infinity, (TRACKS[state.i]?.start || 0) + state.shortLimit) : dur;
+  $('bar').style.width = (lim ? Math.min(100, cur / lim * 100) : 0) + '%';
+  $('tCur').textContent = fmt(cur); $('tDur').textContent = fmt(lim);
+  if (state.started && state.playing && !state.transitioning) {
+    if (state.short && dur && cur >= lim - 0.5 && lim < dur) next();
+    if (state.chaos && cur > 20 && Date.now() - state.lastChaos > 45000 && Math.random() < 0.04) {
+      state.lastChaos = Date.now();
+      (async () => { duck(true); flash(); await (Math.random() < .5 ? sfx(anySfx()) : voice(anyVoice())); duck(false); })();
+    }
+  }
+}, 500);
+
+$('progress').onclick = e => {
+  const p = state.player; if (!p || !state.ready) return;
+  const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+  const dur = p.getDuration(); if (dur) p.seekTo(dur * x, true);
+};
+
+/* ---------- UI ---------- */
+function setStatus(s){ $('status').textContent = s; }
+function setPlayIcon(){ $('playBtn').textContent = state.playing ? '⏸' : '▶'; }
+function setTog(id, on){ $(id).classList.toggle('on', on); }
+function syncToggles(){ setTog('togShuffle', state.shuffle); setTog('togDj', state.dj); setTog('togShort', state.short); setTog('togChaos', state.chaos); $('vol').value = state.vol; }
+
+$('playBtn').onclick = () => {
+  if (!state.started) return startRadio();
+  const p = state.player; if (!p) return;
+  state.playing ? p.pauseVideo() : p.playVideo();
+};
+$('nextBtn').onclick = () => state.started ? next() : startRadio();
+$('prevBtn').onclick = prev;
+$('memeBtn').onclick = async () => { duck(true); flash(); await (Math.random() < .55 ? sfx(anySfx()) : voice(anyVoice())); duck(false); };
+$('vol').oninput = e => { state.vol = +e.target.value; if (state.player && state.ready) state.player.setVolume(state.vol); persist(); };
+$('togShuffle').onclick = () => { state.shuffle = !state.shuffle; buildOrder(state.i >= 0 ? state.i : null); syncToggles(); persist(); };
+$('togDj').onclick = () => { state.dj = !state.dj; syncToggles(); persist(); };
+$('togShort').onclick = () => { state.short = !state.short; syncToggles(); persist(); };
+$('togChaos').onclick = () => { state.chaos = !state.chaos; syncToggles(); persist(); if (state.chaos) voice('critical'); };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); $('playBtn').click(); }
+  if (e.code === 'ArrowRight' && e.shiftKey) next();
+  if (e.code === 'KeyM') $('memeBtn').click();
+});
+
+async function startRadio(k){
+  if (state.started) return;
+  if (!state.ready) { $('startBtn').textContent = '⏳ Налаштовую антену…'; for (let w = 0; w < 40 && !state.ready; w++) await sleep(250); }
+  if (!state.ready) { $('startBtn').textContent = '😵 YouTube не завантажився — онови сторінку'; return; }
+  state.started = true;
+  $('start').classList.add('hide');
+  document.body.classList.add('live');
+  buildOrder(k != null ? k : (state.shuffle ? null : 0));
+  // unlock playback in the same user gesture, then play the intro
+  const first = state.order[0];
+  state.i = first; const t = TRACKS[first];
+  $('npTitle').textContent = t.title; $('npArtist').textContent = t.artist; renderPlaylist();
+  state.player.loadVideoById({ videoId: t.id, startSeconds: t.start || 0 });
+  state.player.pauseVideo();
+  state.transitioning = true;
+  flash('В ЕФІРІ!');
+  setStatus('🎙 Вітання від диктора…');
+  await sfx('fanfare');
+  if (state.dj) await voice(window.INTRO || 'intro');
+  state.transitioning = false;
+  setStatus('');
+  state.player.setVolume(state.vol);
+  state.player.playVideo();
+  state.lastChaos = Date.now();
+}
+$('startBtn').onclick = () => startRadio();
+
+syncToggles(); renderPlaylist(); renderPads();
+})();
+</script>
+</body>
+</html>
