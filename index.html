@@ -213,8 +213,8 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
   </footer>
 </div>
 
-<script src="tracks.js?v=5"></script>
-<script src="sounds.js?v=5"></script>
+<script src="tracks.js?v=6"></script>
+<script src="sounds.js?v=6"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -247,7 +247,10 @@ const JOKES = [
   "⚡ ПОТУЖНО. ДУЖЕ ПОТУЖНО",
   "🔋 Потужність радіо: 900%",
   "🐊 Крокодил пролітає над студією",
-  "🦝 Єнот Pedro крутиться в ефірі"
+  "🦝 Єнот Pedro крутиться в ефірі",
+  "🧃 Живчики в ефірі — тримайтеся",
+  "🦗 Тут могла бути незручна тиша",
+  "🦆 Кря. Це все, що качка хотіла сказати"
 ];
 $('tickerText').textContent = JOKES.join('   ✦   ') + '   ✦   ';
 
@@ -368,6 +371,22 @@ const RECIPES = [
   async () => { await voice('bavovna'); await sfx('boom'); },
   async () => { await sfx('scratch'); await voice(rnd(['sho_tam','pohnaly','duzhe_potuzhno'])); },
   async () => { await voice('powerful_track'); await sfx('airhorn'); },
+  async () => { await sfx('rimshot'); await voice(rnd(['bug_feature','like','minus_ears'])); },
+  async () => { await sfx('dun_dun_dun'); await voice('hit'); },
+  async () => { await voice('silence'); await sfx('crickets'); },
+  async () => { await sfx('honk'); await sfx('quack'); await voice(rnd(['grandma','wifi'])); },
+  async () => { await voice('drop_soon'); await sfx('explosion'); },
+  async () => { await sfx('game_over'); await sfx('powerup'); await voice(rnd(['dance','en_banger'])); },
+  async () => { await sfx('wrong'); await voice('bug_feature'); await sfx('correct'); },
+  async () => { await sfx('heartbeat'); await sfx('dun_dun_dun'); },
+  async () => { await sfx('gong'); await voice(rnd(['hit','en_banger','pohnaly'])); },
+  async () => { await sfx('fart'); await voice('neighbors'); },
+  async () => { await sfx('kaching'); await sfx('sparkle'); await voice(rnd(['like','dance'])); },
+];
+const CLONNEX_RECIPES = [
+  async () => { await voice('zhyvchyk'); await sfx('airhorn'); },
+  async () => { await sfx('scratch'); await voice('clonnex_time'); await sfx('boom'); },
+  async () => { await voice('clonnex_time'); await sfx('whip'); },
 ];
 const POWER_RECIPES = [
   async () => { await sfx('power_drop'); },
@@ -402,7 +421,8 @@ async function go(k, withTransition){
     state.player.pauseVideo();
     const pw = target.power && state.dj && Math.random() < 0.6;
     flash(pw ? '⚡ ПОТУЖНО ⚡' : null); moveNeedle();
-    await rnd(pw ? POWER_RECIPES : (state.dj ? RECIPES : SFX_ONLY))();
+    const cx = /clonnex/i.test(target.artist) && state.dj && Math.random() < 0.5;
+    await rnd(cx ? CLONNEX_RECIPES : pw ? POWER_RECIPES : (state.dj ? RECIPES : SFX_ONLY))();
     addPower(target.power ? 15 : 6);
   } else moveNeedle();
   state.i = k;

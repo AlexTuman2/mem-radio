@@ -43,5 +43,29 @@ window.TRACKS = [
   { id: "bZzYCDxmPrQ", title: "Epic Sax", artist: "Sunstroke Project", power: true },
   { id: "9bZkp7q19f0", title: "Gangnam Style", artist: "PSY", power: true },
   { id: "_Yq4xXEf6dw", title: "Running in the 90's", artist: "Max Coveri" },
-  { id: "2yJgwwDcgV8", title: "Nyan Cat", artist: "NyanCat" }
+  { id: "2yJgwwDcgV8", title: "Nyan Cat", artist: "NyanCat" },
+  // 🧃 ЖИВЧИКИ / CLONNEX
+  { id: "8ooN7Ca2SoU", title: "Мене Обісцяв Живчик", artist: "Clonnex", power: true },
+  { id: "G7I5aOmbxsc", title: "Наші Живчики", artist: "Clonnex", power: true },
+  { id: "_wPolJQrcA8", title: "Pitbull", artist: "Clonnex" },
+  { id: "m5HFqaIlJRo", title: "Safari", artist: "Clonnex" },
+  { id: "6VzQ67Xu21w", title: "DYM", artist: "Clonnex & Golubenko" },
+  { id: "fU7gZVsfz0A", title: "Karpats`kyj Drap", artist: "Clonnex" },
+  { id: "XL8wyz4aSuE", title: "Найкращий український репер", artist: "Clonnex", power: true },
+  { id: "TvBpPLmaLQE", title: "ILD", artist: "Clonnex" },
+  { id: "RU9qQebdcDU", title: "ЗЛО", artist: "Clonnex" },
+  { id: "-_qhONiZ9nI", title: "i feel pain", artist: "Clonnex" },
+  { id: "z34JqBTkY8Y", title: "Чартохід", artist: "Clonnex feat. Semmyx" },
+  // 🇺🇦 ЩЕ УКРАЇНСЬКЕ
+  { id: "Vfp7_cp0bXE", title: "Ой у лузі червона калина", artist: "Андрій Хливнюк", power: true },
+  { id: "9vA9y5u6hcs", title: "Шабля", artist: "Kozak System" },
+  { id: "Ba5RbR_igbQ", title: "Я і Сара", artist: "DZIDZIO" },
+  { id: "neIscK1hNxs", title: "Heart Of Steel", artist: "TVORCHI" },
+  // 🌍 ЩЕ МЕМНА КЛАСИКА
+  { id: "hqthspSKZV8", title: "Ievan Polkka", artist: "Loituma" },
+  { id: "PDJLvF1dUek", title: "Caramelldansen", artist: "Caramella Girls" },
+  { id: "ljwUlY9WW1I", title: "Gas Gas Gas", artist: "Manuel", power: true },
+  { id: "tdeJiw6qMkA", title: "Deja Vu", artist: "Dave Rodgers", power: true },
+  { id: "9jK-NcRmVcw", title: "The Final Countdown", artist: "Europe", power: true },
+  { id: "izGwDsrQ1eQ", title: "Careless Whisper", artist: "George Michael" }
 ];

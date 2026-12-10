@@ -16,7 +16,24 @@ window.SFX = [
   { id: "static", label: "📻 Шум ефіру" },
   { id: "run_away", label: "🏃 Тікаєм" },
   { id: "riser", label: "📈 Розгін" },
-  { id: "power_drop", label: "⚡ ПОТУЖНИЙ ДРОП" }
+  { id: "power_drop", label: "⚡ ПОТУЖНИЙ ДРОП" },
+  { id: "rimshot", label: "🥁 Ба-дум-тсс" },
+  { id: "dun_dun_dun", label: "😱 Дан-дан-ДААН" },
+  { id: "crickets", label: "🦗 Незручна тиша" },
+  { id: "honk", label: "🤡 Хонк-хонк" },
+  { id: "wrong", label: "❌ Неправильно" },
+  { id: "correct", label: "✅ Правильно" },
+  { id: "gong", label: "🔔 Гонг" },
+  { id: "sparkle", label: "✨ Чарівний блиск" },
+  { id: "fart", label: "💨 Пук" },
+  { id: "quack", label: "🦆 Кря-кря" },
+  { id: "powerup", label: "🍄 Пауер-ап" },
+  { id: "game_over", label: "👾 Game Over" },
+  { id: "whip", label: "🪢 Батіг" },
+  { id: "kaching", label: "💰 Ка-чінг" },
+  { id: "explosion", label: "💣 Вибух" },
+  { id: "heartbeat", label: "💓 Серцебиття" },
+  { id: "jump", label: "🦘 Стрибок" }
 ];
 window.VOICES = [
   { id: "next1", label: "А тепер. Увага. Наступний трек!" },
@@ -46,6 +63,18 @@ window.VOICES = [
   { id: "reactor", label: "Потужність реактора 900%!" },
   { id: "pohnaly", label: "Ну шо, погнали!" },
   { id: "brainrot", label: "Італійський брейнрот в ефірі!" },
-  { id: "en_powerful", label: "Very powerful." }
+  { id: "en_powerful", label: "Very powerful." },
+  { id: "minus_ears", label: "Мінус вуха." },
+  { id: "bug_feature", label: "Це не баг. Це фіча." },
+  { id: "zhyvchyk", label: "В ефірі живчики!" },
+  { id: "clonnex_time", label: "А зараз Клоннекс. Тримайтеся." },
+  { id: "drop_soon", label: "Зараз буде дроп. 3, 2, 1" },
+  { id: "like", label: "Ставте лайк. А, це ж радіо." },
+  { id: "grandma", label: "Бабуся схвалює цей трек." },
+  { id: "silence", label: "Хвилина незручної тиші." },
+  { id: "dance", label: "Хто не танцює, той не мем." },
+  { id: "hit", label: "Це хіт. 100% хіт." },
+  { id: "wifi", label: "Сусіде, дай пароль від вай-фаю." },
+  { id: "en_banger", label: "This is a banger." }
 ];
 window.INTRO = "intro";
