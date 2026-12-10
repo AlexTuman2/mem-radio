@@ -1,5 +1,13 @@
 // Звуки переходів і голос диктора (усе згенероване, своє)
 window.SFX = [
+  { id: "menacing", label: "ゴゴゴ Менасінг" },
+  { id: "time_stop", label: "⏱ Зупинка часу" },
+  { id: "time_resume", label: "▶ Час пішов" },
+  { id: "ora_rush", label: "👊 ORA-раш" },
+  { id: "tbc_arrow", label: "⟸ To Be Continued" },
+  { id: "stand_summon", label: "✨ Виклик стенда" },
+  { id: "zoom_hits", label: "🎬 Драма-зум" },
+  { id: "road_roller", label: "🚧 Каток!" },
   { id: "airhorn", label: "📯 Ейрхорн" },
   { id: "scratch", label: "💿 Скретч" },
   { id: "sad_trombone", label: "🎺 Сумний тромбон" },
@@ -36,6 +44,18 @@ window.SFX = [
   { id: "jump", label: "🦘 Стрибок" }
 ];
 window.VOICES = [
+  { id: "za_warudo", label: "ZA WARUDO!" },
+  { id: "ora", label: "ORA ORA ORA!" },
+  { id: "muda", label: "MUDA MUDA MUDA!" },
+  { id: "yare_yare", label: "Yare yare daze." },
+  { id: "tbc", label: "To be continued…" },
+  { id: "kono_dio", label: "But it was me, Dio!" },
+  { id: "yes_yes", label: "YES! YES! YES!" },
+  { id: "next_line", label: "Ти зараз скажеш…" },
+  { id: "stand", label: "Стенд! Активувати!" },
+  { id: "gogogo", label: "Ґо-ґо-ґо… щось насувається" },
+  { id: "jojo_ref", label: "Is that a JoJo reference?" },
+  { id: "time_moves", label: "І час знову пішов." },
   { id: "next1", label: "А тепер. Увага. Наступний трек!" },
   { id: "stay", label: "Не перемикайтесь!" },
   { id: "masterpiece", label: "Ця пісня шедевр. Наступна ще краща." },

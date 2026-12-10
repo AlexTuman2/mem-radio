@@ -87,6 +87,14 @@ button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 .power .meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow),#ff6a00,#ff2d55);transition:width .5s}
 .power .pct{min-width:44px;text-align:right;color:var(--yellow)}
 .pl li.pw .t::after{content:" ⚡";}
+html.zawarudo{filter:invert(1) grayscale(.6) contrast(1.2);transition:filter .3s}
+html.sepia{filter:sepia(1) contrast(1.1) brightness(.9)}
+.tbc{position:fixed;left:24px;bottom:28px;z-index:60;font:900 clamp(18px,3.4vw,34px) Unbounded;color:#f4e3b0;background:#3b2a12;border:4px solid #000;padding:8px 18px 8px 54px;clip-path:polygon(0 50%,40px 0,100% 0,100% 100%,40px 100%);box-shadow:6px 6px 0 #000;transform:translateX(-120%);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.tbc.show{transform:none}
+.gogo{position:fixed;z-index:59;pointer-events:none;font:900 64px serif;color:#b03cff;text-shadow:3px 3px 0 #000;animation:gogo 2.4s ease-out forwards}
+@keyframes gogo{0%{opacity:0;transform:scale(.4) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-80px) scale(1.2) rotate(8deg)}}
+.btn-jojo{padding:0 18px;height:52px;font-size:15px;color:#fff;background:linear-gradient(135deg,#7b2ff7,#f107a3);text-shadow:2px 2px 0 #000}
+.pl li.jj .t::before{content:"⭐ ";}
 body.overdrive{animation:overdrive .25s linear 12}
 @keyframes overdrive{0%{filter:hue-rotate(0) saturate(1.5)}100%{filter:hue-rotate(360deg) saturate(1.5)}}
 body.overdrive .radio{animation:shake .25s 8}
@@ -182,6 +190,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
         <button class="btn-round" id="nextBtn" title="Далі (з переходом)">⏭</button>
         <button class="btn-meme" id="memeBtn" title="Рандомний мемний звук">ЩЕ МЄМ!</button>
         <button class="btn-power" id="powerBtn" title="ПОТУЖНО (клавіша P)">⚡ ПОТУЖНО</button>
+        <button class="btn-meme btn-jojo" id="jojoBtn" title="JoJo-момент (клавіша J)">ゴゴゴ JoJo</button>
         <div class="vol">🔊<input type="range" id="vol" min="0" max="100" value="80"></div>
       </div>
 
@@ -191,8 +200,10 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
         <button class="tog" id="togShort">✂️ Коротко (90 с)</button>
         <button class="tog" id="togChaos">🤪 Хаос-вставки</button>
         <button class="tog" id="togPower">⚡ Тільки потужне</button>
+        <button class="tog" id="togJojo">⭐ Тільки JoJo</button>
       </div>
 
+      <div class="tbc" id="tbc">TO BE CONTINUED</div>
       <div class="flash" id="flash"><div id="flashText">МЕМ!</div></div>
     </section>
 
@@ -213,8 +224,8 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
   </footer>
 </div>
 
-<script src="tracks.js?v=6"></script>
-<script src="sounds.js?v=6"></script>
+<script src="tracks.js?v=7"></script>
+<script src="sounds.js?v=7"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -225,12 +236,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const state = {
   i: -1, order: [], pos: -1, player: null, ready: false, started: false,
   playing: false, transitioning: false, vol: 80,
-  shuffle: true, dj: true, short: false, chaos: false, powerOnly: false, power: 0, bad: new Set(),
+  shuffle: true, dj: true, short: false, chaos: false, powerOnly: false, jojoOnly: false, power: 0, bad: new Set(),
   lastChaos: 0, shortLimit: 90
 };
 try { const s = JSON.parse(localStorage.getItem('memradio') || '{}');
-  ['shuffle','dj','short','chaos','vol','powerOnly'].forEach(k => { if (k in s) state[k] = s[k]; }); } catch(e) {}
-function persist(){ try { localStorage.setItem('memradio', JSON.stringify({shuffle:state.shuffle,dj:state.dj,short:state.short,chaos:state.chaos,vol:state.vol,powerOnly:state.powerOnly})); } catch(e) {} }
+  ['shuffle','dj','short','chaos','vol','powerOnly','jojoOnly'].forEach(k => { if (k in s) state[k] = s[k]; }); } catch(e) {}
+function persist(){ try { localStorage.setItem('memradio', JSON.stringify({shuffle:state.shuffle,dj:state.dj,short:state.short,chaos:state.chaos,vol:state.vol,powerOnly:state.powerOnly,jojoOnly:state.jojoOnly})); } catch(e) {} }
 
 /* ---------- ticker ---------- */
 const JOKES = [
@@ -288,7 +299,7 @@ function renderPlaylist(){
   const ol = $('playlist'); ol.innerHTML = '';
   TRACKS.forEach((t, k) => {
     const li = document.createElement('li');
-    li.className = (k === state.i ? 'cur ' : '') + (state.bad.has(k) ? 'bad ' : '') + (t.power ? 'pw' : '');
+    li.className = (k === state.i ? 'cur ' : '') + (state.bad.has(k) ? 'bad ' : '') + (t.power ? 'pw ' : '') + (t.jojo ? 'jj' : '');
     li.innerHTML = `<span class="n">${String(k+1).padStart(2,'0')}</span><div><div class="t"></div><div class="a"></div></div>`;
     li.querySelector('.t').textContent = t.title; li.querySelector('.a').textContent = t.artist;
     li.onclick = () => { if (!state.started) return startRadio(k); go(k, true); };
@@ -381,12 +392,38 @@ const RECIPES = [
   async () => { await sfx('heartbeat'); await sfx('dun_dun_dun'); },
   async () => { await sfx('gong'); await voice(rnd(['hit','en_banger','pohnaly'])); },
   async () => { await sfx('fart'); await voice('neighbors'); },
+  async () => { tbcShow(true); await sfx('tbc_arrow'); tbcShow(false); await voice(rnd(['pohnaly','like'])); },
+  async () => { gogo(4); await sfx('menacing'); },
   async () => { await sfx('kaching'); await sfx('sparkle'); await voice(rnd(['like','dance'])); },
 ];
 const CLONNEX_RECIPES = [
   async () => { await voice('zhyvchyk'); await sfx('airhorn'); },
   async () => { await sfx('scratch'); await voice('clonnex_time'); await sfx('boom'); },
   async () => { await voice('clonnex_time'); await sfx('whip'); },
+];
+function gogo(n=6){
+  for (let i = 0; i < n; i++) setTimeout(() => {
+    const g = document.createElement('div'); g.className = 'gogo'; g.textContent = 'ゴ';
+    g.style.left = (5 + Math.random() * 85) + 'vw'; g.style.top = (10 + Math.random() * 70) + 'vh';
+    g.style.fontSize = (40 + Math.random() * 60) + 'px';
+    document.body.appendChild(g); setTimeout(() => g.remove(), 2500);
+  }, i * 220);
+}
+function tbcShow(on){ $('tbc').classList.toggle('show', on); document.documentElement.classList.toggle('sepia', on); }
+async function timeStop(){ document.documentElement.classList.add('zawarudo'); await sfx('time_stop'); await voice('za_warudo'); document.documentElement.classList.remove('zawarudo'); await sfx('time_resume'); }
+const JOJO_RECIPES = [
+  async () => { gogo(); await sfx('menacing'); await voice('gogogo'); },
+  async () => { await timeStop(); await voice('time_moves'); },
+  async () => { await timeStop(); },
+  async () => { await voice('ora'); await sfx('ora_rush'); },
+  async () => { await voice('muda'); await sfx('ora_rush'); },
+  async () => { tbcShow(true); await sfx('tbc_arrow'); await voice('tbc'); tbcShow(false); },
+  async () => { await sfx('stand_summon'); await voice('stand'); },
+  async () => { await sfx('zoom_hits'); await voice('kono_dio'); await sfx('road_roller'); },
+  async () => { await voice('next_line'); await sfx('zoom_hits'); },
+  async () => { gogo(4); await voice('yare_yare'); await sfx('menacing'); },
+  async () => { await voice('jojo_ref'); await sfx('rimshot'); },
+  async () => { await voice('yes_yes'); await sfx('road_roller'); },
 ];
 const POWER_RECIPES = [
   async () => { await sfx('power_drop'); },
@@ -422,7 +459,8 @@ async function go(k, withTransition){
     const pw = target.power && state.dj && Math.random() < 0.6;
     flash(pw ? '⚡ ПОТУЖНО ⚡' : null); moveNeedle();
     const cx = /clonnex/i.test(target.artist) && state.dj && Math.random() < 0.5;
-    await rnd(cx ? CLONNEX_RECIPES : pw ? POWER_RECIPES : (state.dj ? RECIPES : SFX_ONLY))();
+    const jj = target.jojo && Math.random() < 0.65;
+    await rnd(jj ? JOJO_RECIPES : cx ? CLONNEX_RECIPES : pw ? POWER_RECIPES : (state.dj ? RECIPES : SFX_ONLY))();
     addPower(target.power ? 15 : 6);
   } else moveNeedle();
   state.i = k;
@@ -443,6 +481,7 @@ function nextIndex(){
     if (state.pos >= state.order.length) buildOrder();
     const k = state.order[state.pos];
     if (state.powerOnly && !TRACKS[k].power) continue;
+    if (state.jojoOnly && !TRACKS[k].jojo) continue;
     if (!state.bad.has(k) && (k !== state.i || TRACKS.length === 1)) return k;
   }
   return state.order[0];
@@ -482,7 +521,7 @@ $('progress').onclick = e => {
 function setStatus(s){ $('status').textContent = s; }
 function setPlayIcon(){ $('playBtn').textContent = state.playing ? '⏸' : '▶'; }
 function setTog(id, on){ $(id).classList.toggle('on', on); }
-function syncToggles(){ setTog('togShuffle', state.shuffle); setTog('togDj', state.dj); setTog('togShort', state.short); setTog('togChaos', state.chaos); setTog('togPower', state.powerOnly); $('vol').value = state.vol; }
+function syncToggles(){ setTog('togShuffle', state.shuffle); setTog('togDj', state.dj); setTog('togShort', state.short); setTog('togChaos', state.chaos); setTog('togPower', state.powerOnly); setTog('togJojo', state.jojoOnly); $('vol').value = state.vol; }
 
 $('playBtn').onclick = () => {
   if (!state.started) return startRadio();
@@ -491,6 +530,8 @@ $('playBtn').onclick = () => {
 };
 $('nextBtn').onclick = () => state.started ? next() : startRadio();
 $('prevBtn').onclick = prev;
+let jojoBusy = false;
+$('jojoBtn').onclick = async () => { if (jojoBusy) return; jojoBusy = true; addPower(8); duck(true); await rnd(JOJO_RECIPES)(); duck(false); jojoBusy = false; };
 $('memeBtn').onclick = async () => { addPower(5); duck(true); flash(); await (Math.random() < .55 ? sfx(anySfx()) : voice(anyVoice())); duck(false); };
 let powerBusy = false;
 $('powerBtn').onclick = async () => {
@@ -517,6 +558,7 @@ $('vol').oninput = e => { state.vol = +e.target.value; if (state.player && state
 $('togShuffle').onclick = () => { state.shuffle = !state.shuffle; buildOrder(state.i >= 0 ? state.i : null); syncToggles(); persist(); };
 $('togDj').onclick = () => { state.dj = !state.dj; syncToggles(); persist(); };
 $('togShort').onclick = () => { state.short = !state.short; syncToggles(); persist(); };
+$('togJojo').onclick = () => { state.jojoOnly = !state.jojoOnly; syncToggles(); persist(); if (state.jojoOnly) { voice('yare_yare'); if (state.started && !TRACKS[state.i].jojo) next(); } };
 $('togPower').onclick = () => { state.powerOnly = !state.powerOnly; syncToggles(); persist(); if (state.powerOnly) { voice('power_max'); if (state.started && !TRACKS[state.i].power) next(); } };
 $('togChaos').onclick = () => { state.chaos = !state.chaos; syncToggles(); persist(); if (state.chaos) voice('critical'); };
 document.addEventListener('keydown', e => {
@@ -525,6 +567,7 @@ document.addEventListener('keydown', e => {
   if (e.code === 'ArrowRight' && e.shiftKey) next();
   if (e.code === 'KeyM') $('memeBtn').click();
   if (e.code === 'KeyP') $('powerBtn').click();
+  if (e.code === 'KeyJ') $('jojoBtn').click();
 });
 
 async function startRadio(k){
@@ -535,6 +578,7 @@ async function startRadio(k){
   $('start').classList.add('hide');
   document.body.classList.add('live');
   buildOrder(k != null ? k : (state.shuffle ? null : 0));
+  if (k == null && state.jojoOnly) { const f = state.order.findIndex(x => TRACKS[x].jojo); if (f > 0) { const [x] = state.order.splice(f, 1); state.order.unshift(x); } }
   if (k == null && state.powerOnly) { const f = state.order.findIndex(x => TRACKS[x].power); if (f > 0) { const [x] = state.order.splice(f, 1); state.order.unshift(x); } }
   // unlock playback in the same user gesture, then play the intro
   const first = state.order[0];

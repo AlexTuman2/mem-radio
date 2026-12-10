@@ -22,7 +22,6 @@ window.TRACKS = [
   { id: "3M_5oYU-IsU", title: "Mans Not Hot", artist: "Big Shaq" },
   { id: "jofNR_WkoCE", title: "The Fox (What Does The Fox Say?)", artist: "Ylvis" },
   // ⚡ ПОТУЖНИЙ БЛОК
-  { id: "rMEB93308YY", title: "ПОТУЖНО ⚡", artist: "Gomin UA", power: true },
   { id: "lUV-TGFukXA", title: "Дуже Потужно (ремікс)", artist: "SLYZEXX_MUSIC", power: true },
   { id: "Q_K5OhRuH8w", title: "Потужна потужність", artist: "From Hell", power: true },
   { id: "kpfotAiLjfc", title: "Бавовна", artist: "Геля Зозуля", power: true },
@@ -67,5 +66,19 @@ window.TRACKS = [
   { id: "ljwUlY9WW1I", title: "Gas Gas Gas", artist: "Manuel", power: true },
   { id: "tdeJiw6qMkA", title: "Deja Vu", artist: "Dave Rodgers", power: true },
   { id: "9jK-NcRmVcw", title: "The Final Countdown", artist: "Europe", power: true },
-  { id: "izGwDsrQ1eQ", title: "Careless Whisper", artist: "George Michael" }
+  { id: "izGwDsrQ1eQ", title: "Careless Whisper", artist: "George Michael" },
+  // ⭐ JOJO
+  { id: "7uBqNgxAuBA", title: "Roundabout (To Be Continued ⟸)", artist: "Yes", jojo: true, power: true },
+  { id: "_N_Uqd7JBcM", title: "Sono Chi no Sadame", artist: "JO☆STARS ~TOMMY, Coda, JIN~", jojo: true, power: true },
+  { id: "hmpJqJLsR48", title: "BLOODY STREAM", artist: "Coda", jojo: true, power: true },
+  { id: "-W8MBjTk2E8", title: "Awake (Pillar Men Theme)", artist: "Taku Iwasaki", jojo: true, power: true },
+  { id: "oAzNQKbncxA", title: "STAND PROUD", artist: "Jin Hashimoto", jojo: true },
+  { id: "wtrFQLivuCg", title: "Stardust Crusaders (Jotaro's Theme)", artist: "Yugo Kanno", jojo: true, power: true },
+  { id: "bR0N2eguwb8", title: "DIO's Theme (Stardust Crusaders OST)", artist: "Yugo Kanno", jojo: true, power: true },
+  { id: "Cv6tuzHUuuk", title: "Walk Like an Egyptian", artist: "The Bangles", jojo: true },
+  { id: "Tb6h7rjRAYs", title: "Last Train Home", artist: "Pat Metheny", jojo: true },
+  { id: "qlaRFRA4qFU", title: "Crazy Noisy Bizarre Town", artist: "THE DU", jojo: true },
+  { id: "UztXN2rKQNc", title: "Great Days", artist: "Karen Aoki & Daisuke Hasegawa", jojo: true },
+  { id: "ub3EI4xw48c", title: "Fighting Gold", artist: "Coda", jojo: true },
+  { id: "U0TXIXTzJEY", title: "Il Vento d'Oro (Giorno's Theme)", artist: "Yugo Kanno", jojo: true, power: true }
 ];
