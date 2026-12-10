@@ -29,8 +29,8 @@ window.TRACKS = [
   { id: "Us6E0wZ_7Zg", title: "Чорнобаївка", artist: "Jalsomino", power: true },
   { id: "HxL19VWL9TM", title: "Pedro", artist: "Jaxomy x Agatino Romero x Raffaella Carrà", power: true },
   { id: "kvaSWGOAb-Y", title: "we live we love we lie (Smurf Cat)", artist: "CG5", power: true },
-  { id: "R9iI8ZGsOf4", title: "Bombardiro Crocodilo", artist: "Gazan", power: true },
   { id: "6onc3rpArns", title: "Tung Tung Tung Sahur", artist: "W&W", power: true },
+  { id: "Nl_Eo2QzqU4", title: "Rasputin", artist: "Boney M.", power: true },
   // 🇺🇦 УКРАЇНСЬКІ ХІТИ-МЕМИ
   { id: "7-5v5ltkWU4", title: "Гуси 🦢", artist: "Wellboy" },
   { id: "sDeMfL8Ib9A", title: "ШУМ", artist: "Go_A", power: true },
