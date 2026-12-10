@@ -1,4 +1,4 @@
-// ПЛЕЙЛИСТ МЕМ РАДІО
+// ПЛЕЙЛИСТ МЕМ РАДІО — без російської музики 🇺🇦
 // Щоб додати трек: скопіюй рядок і встав id з YouTube-посилання
 // (https://www.youtube.com/watch?v=ОСЬ_ЦЕ_ID). title/artist — як хочеш.
 window.TRACKS = [
@@ -31,5 +31,17 @@ window.TRACKS = [
   { id: "kvaSWGOAb-Y", title: "we live we love we lie (Smurf Cat)", artist: "CG5", power: true },
   { id: "R9iI8ZGsOf4", title: "Bombardiro Crocodilo", artist: "Gazan", power: true },
   { id: "6onc3rpArns", title: "Tung Tung Tung Sahur", artist: "W&W", power: true },
-  { id: "Nl_Eo2QzqU4", title: "Rasputin", artist: "Boney M.", power: true }
+  // 🇺🇦 УКРАЇНСЬКІ ХІТИ-МЕМИ
+  { id: "7-5v5ltkWU4", title: "Гуси 🦢", artist: "Wellboy" },
+  { id: "sDeMfL8Ib9A", title: "ШУМ", artist: "Go_A", power: true },
+  { id: "Z8Z51no1TD0", title: "Stefania", artist: "Kalush Orchestra" },
+  { id: "5Fv19KVVya8", title: "Плакала", artist: "KAZKA" },
+  { id: "fQX6qmLNamM", title: "Dancing Lasha Tumbai", artist: "Verka Serduchka", power: true },
+  { id: "ZFkuLfA9E_c", title: "Teresa & Maria", artist: "alyona alyona & Jerry Heil" },
+  // 🌍 МЕМНА КЛАСИКА
+  { id: "L_jWHffIx5E", title: "All Star", artist: "Smash Mouth" },
+  { id: "bZzYCDxmPrQ", title: "Epic Sax", artist: "Sunstroke Project", power: true },
+  { id: "9bZkp7q19f0", title: "Gangnam Style", artist: "PSY", power: true },
+  { id: "_Yq4xXEf6dw", title: "Running in the 90's", artist: "Max Coveri" },
+  { id: "2yJgwwDcgV8", title: "Nyan Cat", artist: "NyanCat" }
 ];
