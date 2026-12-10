@@ -14,7 +14,9 @@ window.SFX = [
   { id: "glitch", label: "👾 Глітч" },
   { id: "siren", label: "🚨 Сирена" },
   { id: "static", label: "📻 Шум ефіру" },
-  { id: "run_away", label: "🏃 Тікаєм" }
+  { id: "run_away", label: "🏃 Тікаєм" },
+  { id: "riser", label: "📈 Розгін" },
+  { id: "power_drop", label: "⚡ ПОТУЖНИЙ ДРОП" }
 ];
 window.VOICES = [
   { id: "next1", label: "А тепер. Увага. Наступний трек!" },
@@ -34,6 +36,16 @@ window.VOICES = [
   { id: "cat", label: "Мяу. Кіт теж діджей." },
   { id: "en_next", label: "Next track! Let's go!" },
   { id: "en_dial", label: "Do not touch the dial." },
-  { id: "en_oops", label: "Oops. Wrong button." }
+  { id: "en_oops", label: "Oops. Wrong button." },
+  { id: "potuzhno", label: "ПОТУЖНО!" },
+  { id: "duzhe_potuzhno", label: "Дуже потужно!" },
+  { id: "power_max", label: "Потужність на максимум!" },
+  { id: "bavovna", label: "Бавовна!" },
+  { id: "sho_tam", label: "Шо там? Ще потужніше!" },
+  { id: "powerful_track", label: "Наступний ще потужніший" },
+  { id: "reactor", label: "Потужність реактора 900%!" },
+  { id: "pohnaly", label: "Ну шо, погнали!" },
+  { id: "brainrot", label: "Італійський брейнрот в ефірі!" },
+  { id: "en_powerful", label: "Very powerful." }
 ];
 window.INTRO = "intro";

@@ -80,6 +80,16 @@ button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 .btn-round{width:58px;height:58px;border-radius:50%;font-size:22px;display:grid;place-items:center}
 .btn-play{width:70px;height:70px;font-size:28px;background:var(--pink);color:#fff}
 .btn-meme{padding:0 18px;height:52px;font-size:15px;background:var(--green)}
+.btn-power{padding:0 20px;height:52px;font-size:16px;color:#fff;background:linear-gradient(90deg,#ff6a00,#ff2d55,#ffd60a);background-size:200% 100%;animation:powerbg 2s linear infinite;text-shadow:2px 2px 0 #000}
+@keyframes powerbg{to{background-position:200% 0}}
+.power{margin-top:12px;display:flex;align-items:center;gap:10px;font:800 11px Unbounded;letter-spacing:1px}
+.power .meter{flex:1;height:14px;background:#0c0216;border:2px solid #000;border-radius:999px;overflow:hidden}
+.power .meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow),#ff6a00,#ff2d55);transition:width .5s}
+.power .pct{min-width:44px;text-align:right;color:var(--yellow)}
+.pl li.pw .t::after{content:" ⚡";}
+body.overdrive{animation:overdrive .25s linear 12}
+@keyframes overdrive{0%{filter:hue-rotate(0) saturate(1.5)}100%{filter:hue-rotate(360deg) saturate(1.5)}}
+body.overdrive .radio{animation:shake .25s 8}
 .toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tog{font:700 12px Unbounded;padding:8px 12px;border-radius:999px;background:#1a0730;color:var(--muted);border:2px solid var(--line);box-shadow:none}
 .tog.on{background:var(--blue);color:#05101a;border-color:#000;box-shadow:2px 2px 0 #000}
@@ -161,6 +171,8 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
 
       <div class="dial"><div class="ticks"></div><div class="nums"><span>66</span><span>67</span><span>68</span><span>69</span><span>70</span><span>71</span><span>72</span></div><div class="needle" id="needle"></div></div>
 
+      <div class="power"><span>⚡ ПОТУЖНІСТЬ</span><div class="meter"><b id="powerBar"></b></div><span class="pct" id="powerPct">0%</span></div>
+      <div style="height:10px"></div>
       <div class="progress" id="progress"><b id="bar"></b></div>
       <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
 
@@ -169,6 +181,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
         <button class="btn-round btn-play" id="playBtn" title="Пауза/Грати">▶</button>
         <button class="btn-round" id="nextBtn" title="Далі (з переходом)">⏭</button>
         <button class="btn-meme" id="memeBtn" title="Рандомний мемний звук">ЩЕ МЄМ!</button>
+        <button class="btn-power" id="powerBtn" title="ПОТУЖНО (клавіша P)">⚡ ПОТУЖНО</button>
         <div class="vol">🔊<input type="range" id="vol" min="0" max="100" value="80"></div>
       </div>
 
@@ -177,6 +190,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;line-
         <button class="tog on" id="togDj">🎙 Диктор</button>
         <button class="tog" id="togShort">✂️ Коротко (90 с)</button>
         <button class="tog" id="togChaos">🤪 Хаос-вставки</button>
+        <button class="tog" id="togPower">⚡ Тільки потужне</button>
       </div>
 
       <div class="flash" id="flash"><div id="flashText">МЕМ!</div></div>
@@ -211,12 +225,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const state = {
   i: -1, order: [], pos: -1, player: null, ready: false, started: false,
   playing: false, transitioning: false, vol: 80,
-  shuffle: true, dj: true, short: false, chaos: false, bad: new Set(),
+  shuffle: true, dj: true, short: false, chaos: false, powerOnly: false, power: 0, bad: new Set(),
   lastChaos: 0, shortLimit: 90
 };
 try { const s = JSON.parse(localStorage.getItem('memradio') || '{}');
-  ['shuffle','dj','short','chaos','vol'].forEach(k => { if (k in s) state[k] = s[k]; }); } catch(e) {}
-function persist(){ try { localStorage.setItem('memradio', JSON.stringify({shuffle:state.shuffle,dj:state.dj,short:state.short,chaos:state.chaos,vol:state.vol})); } catch(e) {} }
+  ['shuffle','dj','short','chaos','vol','powerOnly'].forEach(k => { if (k in s) state[k] = s[k]; }); } catch(e) {}
+function persist(){ try { localStorage.setItem('memradio', JSON.stringify({shuffle:state.shuffle,dj:state.dj,short:state.short,chaos:state.chaos,vol:state.vol,powerOnly:state.powerOnly})); } catch(e) {} }
 
 /* ---------- ticker ---------- */
 const JOKES = [
@@ -229,7 +243,11 @@ const JOKES = [
   "🧸 Ванька-Встанька встає щоразу, як ти натискаєш ⏭",
   "📡 Частота 69.420 FM — не перемикайтесь",
   "🎺 Сумний тромбон у відпустці (ні)",
-  "☕ Реклама: тут могла бути ваша реклама, але її немає"
+  "☕ Реклама: тут могла бути ваша реклама, але її немає",
+  "⚡ ПОТУЖНО. ДУЖЕ ПОТУЖНО",
+  "🔋 Потужність радіо: 900%",
+  "🐊 Bombardiro Crocodilo пролітає над студією",
+  "🦝 Єнот Pedro крутиться в ефірі"
 ];
 $('tickerText').textContent = JOKES.join('   ✦   ') + '   ✦   ';
 
@@ -267,7 +285,7 @@ function renderPlaylist(){
   const ol = $('playlist'); ol.innerHTML = '';
   TRACKS.forEach((t, k) => {
     const li = document.createElement('li');
-    li.className = (k === state.i ? 'cur ' : '') + (state.bad.has(k) ? 'bad' : '');
+    li.className = (k === state.i ? 'cur ' : '') + (state.bad.has(k) ? 'bad ' : '') + (t.power ? 'pw' : '');
     li.innerHTML = `<span class="n">${String(k+1).padStart(2,'0')}</span><div><div class="t"></div><div class="a"></div></div>`;
     li.querySelector('.t').textContent = t.title; li.querySelector('.a').textContent = t.artist;
     li.onclick = () => { if (!state.started) return startRadio(k); go(k, true); };
@@ -345,6 +363,17 @@ const RECIPES = [
   async () => { await voice('bruh'); await sfx('boom'); },
   async () => { await sfx(anySfx()); await voice(anyVoice()); },
   async () => { await sfx('lasers'); await voice(rnd(['bass','cat','percent','en_dial'])); },
+  async () => { await sfx('riser'); await voice('potuzhno'); },
+  async () => { await voice('power_max'); await sfx('boom'); },
+  async () => { await voice('bavovna'); await sfx('boom'); },
+  async () => { await sfx('scratch'); await voice(rnd(['sho_tam','pohnaly','duzhe_potuzhno'])); },
+  async () => { await voice('powerful_track'); await sfx('airhorn'); },
+];
+const POWER_RECIPES = [
+  async () => { await sfx('power_drop'); },
+  async () => { await voice('reactor'); await sfx('power_drop'); },
+  async () => { await sfx('siren'); await voice('power_max'); await sfx('boom'); },
+  async () => { await sfx('riser'); await voice('potuzhno'); await sfx('airhorn'); },
 ];
 const SFX_ONLY = [
   async () => { await sfx('scratch'); await sfx('airhorn'); },
@@ -352,7 +381,7 @@ const SFX_ONLY = [
   async () => { await sfx('rewind'); await sfx('boom'); },
   async () => { await sfx(anySfx()); await sfx(anySfx()); },
 ];
-const FLASH = ["МЕМ!", "БРУХ", "ОГО!", "ДАЛІ!", "ВАУ", "НАСТУПНИЙ!", "ХТО ЦЕ?", "69.420", "ДРОП!"];
+const FLASH = ["ПОТУЖНО!", "МЕМ!", "БРУХ", "ОГО!", "ДАЛІ!", "ВАУ", "НАСТУПНИЙ!", "ХТО ЦЕ?", "69.420", "ДРОП!"];
 function flash(text){
   const f = $('flash'); $('flashText').textContent = text || rnd(FLASH);
   f.classList.remove('show'); void f.offsetWidth; f.classList.add('show');
@@ -362,6 +391,8 @@ function moveNeedle(){ $('needle').style.left = (6 + Math.random() * 86) + '%'; 
 
 async function go(k, withTransition){
   if (state.transitioning) return;
+  const target = TRACKS[k];
+  if (state.transitioning) return;
   if (!state.ready) { setStatus('⏳ Плеєр ще вантажиться…'); return; }
   state.transitioning = true;
   const pi = state.order.indexOf(k); if (pi >= 0) state.pos = pi;
@@ -369,8 +400,10 @@ async function go(k, withTransition){
     setStatus('🎛 Мемний перехід…');
     await fade(state.vol, 0, 700);
     state.player.pauseVideo();
-    flash(); moveNeedle();
-    await rnd(state.dj ? RECIPES : SFX_ONLY)();
+    const pw = target.power && state.dj && Math.random() < 0.6;
+    flash(pw ? '⚡ ПОТУЖНО ⚡' : null); moveNeedle();
+    await rnd(pw ? POWER_RECIPES : (state.dj ? RECIPES : SFX_ONLY))();
+    addPower(target.power ? 15 : 6);
   } else moveNeedle();
   state.i = k;
   const t = TRACKS[k];
@@ -389,6 +422,7 @@ function nextIndex(){
     state.pos++;
     if (state.pos >= state.order.length) buildOrder();
     const k = state.order[state.pos];
+    if (state.powerOnly && !TRACKS[k].power) continue;
     if (!state.bad.has(k) && (k !== state.i || TRACKS.length === 1)) return k;
   }
   return state.order[0];
@@ -428,7 +462,7 @@ $('progress').onclick = e => {
 function setStatus(s){ $('status').textContent = s; }
 function setPlayIcon(){ $('playBtn').textContent = state.playing ? '⏸' : '▶'; }
 function setTog(id, on){ $(id).classList.toggle('on', on); }
-function syncToggles(){ setTog('togShuffle', state.shuffle); setTog('togDj', state.dj); setTog('togShort', state.short); setTog('togChaos', state.chaos); $('vol').value = state.vol; }
+function syncToggles(){ setTog('togShuffle', state.shuffle); setTog('togDj', state.dj); setTog('togShort', state.short); setTog('togChaos', state.chaos); setTog('togPower', state.powerOnly); $('vol').value = state.vol; }
 
 $('playBtn').onclick = () => {
   if (!state.started) return startRadio();
@@ -437,17 +471,40 @@ $('playBtn').onclick = () => {
 };
 $('nextBtn').onclick = () => state.started ? next() : startRadio();
 $('prevBtn').onclick = prev;
-$('memeBtn').onclick = async () => { duck(true); flash(); await (Math.random() < .55 ? sfx(anySfx()) : voice(anyVoice())); duck(false); };
+$('memeBtn').onclick = async () => { addPower(5); duck(true); flash(); await (Math.random() < .55 ? sfx(anySfx()) : voice(anyVoice())); duck(false); };
+let powerBusy = false;
+$('powerBtn').onclick = async () => {
+  if (powerBusy) return; powerBusy = true;
+  duck(true); flash('⚡ ПОТУЖНО ⚡');
+  const full = addPower(20);
+  if (full) await overdrive();
+  else await rnd([
+    () => voice('potuzhno'), () => voice('duzhe_potuzhno'), () => sfx('power_drop'),
+    async () => { await sfx('riser'); await voice('potuzhno'); },
+    () => voice('power_max'), () => voice('en_powerful'), () => voice('bavovna')
+  ])();
+  duck(false); powerBusy = false;
+};
+function setPower(v){ state.power = Math.max(0, Math.min(100, v)); $('powerBar').style.width = state.power + '%'; $('powerPct').textContent = Math.round(state.power) + '%'; }
+function addPower(d){ setPower(state.power + d); return state.power >= 100; }
+async function overdrive(){
+  document.body.classList.add('overdrive'); flash('ПОТУЖНІСТЬ 100%');
+  await voice('reactor'); await sfx('power_drop'); await sfx('airhorn');
+  document.body.classList.remove('overdrive'); setPower(0);
+}
+setInterval(() => { if (state.power > 0 && !powerBusy) setPower(state.power - 1); }, 3000);
 $('vol').oninput = e => { state.vol = +e.target.value; if (state.player && state.ready) state.player.setVolume(state.vol); persist(); };
 $('togShuffle').onclick = () => { state.shuffle = !state.shuffle; buildOrder(state.i >= 0 ? state.i : null); syncToggles(); persist(); };
 $('togDj').onclick = () => { state.dj = !state.dj; syncToggles(); persist(); };
 $('togShort').onclick = () => { state.short = !state.short; syncToggles(); persist(); };
+$('togPower').onclick = () => { state.powerOnly = !state.powerOnly; syncToggles(); persist(); if (state.powerOnly) { voice('power_max'); if (state.started && !TRACKS[state.i].power) next(); } };
 $('togChaos').onclick = () => { state.chaos = !state.chaos; syncToggles(); persist(); if (state.chaos) voice('critical'); };
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (e.code === 'Space') { e.preventDefault(); $('playBtn').click(); }
   if (e.code === 'ArrowRight' && e.shiftKey) next();
   if (e.code === 'KeyM') $('memeBtn').click();
+  if (e.code === 'KeyP') $('powerBtn').click();
 });
 
 async function startRadio(k){
@@ -458,6 +515,7 @@ async function startRadio(k){
   $('start').classList.add('hide');
   document.body.classList.add('live');
   buildOrder(k != null ? k : (state.shuffle ? null : 0));
+  if (k == null && state.powerOnly) { const f = state.order.findIndex(x => TRACKS[x].power); if (f > 0) { const [x] = state.order.splice(f, 1); state.order.unshift(x); } }
   // unlock playback in the same user gesture, then play the intro
   const first = state.order[0];
   state.i = first; const t = TRACKS[first];

@@ -20,5 +20,16 @@ window.TRACKS = [
   { id: "MPP2xdPBS14", title: "Y2K", artist: "Clonnex" },
   { id: "YnopHCL1Jk8", title: "Dragostea Din Tei", artist: "O-Zone" },
   { id: "3M_5oYU-IsU", title: "Mans Not Hot", artist: "Big Shaq" },
-  { id: "jofNR_WkoCE", title: "The Fox (What Does The Fox Say?)", artist: "Ylvis" }
+  { id: "jofNR_WkoCE", title: "The Fox (What Does The Fox Say?)", artist: "Ylvis" },
+  // ⚡ ПОТУЖНИЙ БЛОК
+  { id: "rMEB93308YY", title: "ПОТУЖНО ⚡", artist: "Gomin UA", power: true },
+  { id: "lUV-TGFukXA", title: "Дуже Потужно (ремікс)", artist: "SLYZEXX_MUSIC", power: true },
+  { id: "Q_K5OhRuH8w", title: "Потужна потужність", artist: "From Hell", power: true },
+  { id: "kpfotAiLjfc", title: "Бавовна", artist: "Геля Зозуля", power: true },
+  { id: "Us6E0wZ_7Zg", title: "Чорнобаївка", artist: "Jalsomino", power: true },
+  { id: "HxL19VWL9TM", title: "Pedro", artist: "Jaxomy x Agatino Romero x Raffaella Carrà", power: true },
+  { id: "kvaSWGOAb-Y", title: "we live we love we lie (Smurf Cat)", artist: "CG5", power: true },
+  { id: "R9iI8ZGsOf4", title: "Bombardiro Crocodilo", artist: "Gazan", power: true },
+  { id: "6onc3rpArns", title: "Tung Tung Tung Sahur", artist: "W&W", power: true },
+  { id: "Nl_Eo2QzqU4", title: "Rasputin", artist: "Boney M.", power: true }
 ];
